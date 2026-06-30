@@ -150,13 +150,13 @@ class CarteraViewModel extends StateNotifier<CarteraState> {
 
   /// Reordenamiento manual con arrastrar y soltar (RF-16). Reasigna
   /// orden_manual segun la nueva posicion y lo persiste localmente.
-  /// [newIndex] ya viene ajustado por el callback onReorderItem.
   Future<void> reordenar(int oldIndex, int newIndex) async {
     if (!state.puedeReordenar) return;
     final lista = [...state.visibles];
     if (oldIndex < 0 || oldIndex >= lista.length) return;
     final movido = lista.removeAt(oldIndex);
-    lista.insert(newIndex.clamp(0, lista.length), movido);
+    final idx = oldIndex < newIndex ? newIndex - 1 : newIndex;
+    lista.insert(idx.clamp(0, lista.length), movido);
     final reindexado = [
       for (var i = 0; i < lista.length; i++) lista[i].copyWith(ordenManual: i)
     ];

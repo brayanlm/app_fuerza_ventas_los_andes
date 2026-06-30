@@ -38,8 +38,8 @@ class SolicitudResumen {
         id: j['id'] as String? ?? '',
         numeroExpediente: j['numero_expediente'] as String? ?? '',
         clienteNombre: j['cliente_nombre'] as String? ?? '',
-        montoSolicitado: (j['monto_solicitado'] as num?)?.toDouble() ?? 0,
-        montoAprobado: (j['monto_aprobado'] as num?)?.toDouble() ?? 0,
+        montoSolicitado: (j['monto'] as num?)?.toDouble() ?? (j['monto_solicitado'] as num?)?.toDouble() ?? 0,
+        montoAprobado: (j['monto_aprobado'] as num?)?.toDouble() ?? (j['monto'] as num?)?.toDouble() ?? 0,
         estado: j['estado'] as String? ?? 'enviado',
         createdAt: j['created_at'] as String?,
       );

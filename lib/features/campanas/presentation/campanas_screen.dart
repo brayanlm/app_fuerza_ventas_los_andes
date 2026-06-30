@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/utils/formatters.dart';
+import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/gradient_app_bar.dart';
 
 class Campana {
@@ -55,7 +56,10 @@ class CampanasScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('Error al cargar.')),
         data: (lista) => lista.isEmpty
-            ? const Center(child: Text('Sin campanas activas.'))
+            ? const EmptyState(
+                icon: Icons.campaign,
+                title: 'Sin campañas activas',
+                subtitle: 'Las campañas de renovación y ampliación aparecerán aquí.')
             : ListView.builder(
                 padding: const EdgeInsets.all(8),
                 itemCount: lista.length,

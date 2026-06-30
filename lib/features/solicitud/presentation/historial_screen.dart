@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/utils/formatters.dart';
+import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/gradient_app_bar.dart';
 import '../domain/solicitud_model.dart';
 import 'solicitud_viewmodel.dart';
@@ -22,10 +23,12 @@ class HistorialScreen extends ConsumerWidget {
         data: (lista) {
           final enviadas = lista.length;
           final aprobadas = lista
-              .where((s) => s.estado == 'aprobado' || s.estado == 'desembolsado')
+              .where((s) =>
+                  s.estado.toUpperCase() == 'APROBADO' ||
+                  s.estado.toUpperCase() == 'DESEMBOLSADO')
               .length;
           final desembolsadas =
-              lista.where((s) => s.estado == 'desembolsado').length;
+              lista.where((s) => s.estado.toUpperCase() == 'DESEMBOLSADO').length;
           final montoMes =
               lista.fold<double>(0, (a, s) => a + s.montoSolicitado);
           return Column(
@@ -38,8 +41,10 @@ class HistorialScreen extends ConsumerWidget {
               ),
               Expanded(
                 child: lista.isEmpty
-                    ? const Center(
-                        child: Text('Sin solicitudes este mes.'))
+                    ? const EmptyState(
+                        icon: Icons.history,
+                        title: 'Sin solicitudes este mes',
+                        subtitle: 'Aún no has enviado solicitudes en este periodo.')
                     : RefreshIndicator(
                         onRefresh: () async =>
                             ref.invalidate(solicitudesHistorialProvider),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../shared/utils/formatters.dart';
+import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/gradient_app_bar.dart';
 import 'solicitud_viewmodel.dart';
 
@@ -20,7 +21,10 @@ class BorradoresScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('Error al cargar.')),
         data: (lista) => lista.isEmpty
-            ? const Center(child: Text('No tienes borradores guardados.'))
+            ? const EmptyState(
+                icon: Icons.edit_note,
+                title: 'Sin borradores guardados',
+                subtitle: 'Los borradores te permiten retomar solicitudes incompletas.')
             : ListView.builder(
                 itemCount: lista.length,
                 itemBuilder: (_, i) {

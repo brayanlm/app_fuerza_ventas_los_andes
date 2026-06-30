@@ -4,10 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
-import '../../../shared/widgets/logo_andino.dart';
+import '../../../shared/widgets/logo_los_andes.dart';
 import '../../auth/presentation/login_viewmodel.dart';
 
-/// Splash + pantalla de carga de Banco Andino.
+/// Splash + pantalla de carga de Banco de los Andes.
 /// El logo gira mientras un anillo de progreso avanza de 0 a 100%.
 /// Al completar, navega al dashboard (si hay sesion) o al login.
 class SplashScreen extends ConsumerStatefulWidget {
@@ -91,7 +91,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                         ),
                         Transform.rotate(
                           angle: _giro.value * 6.28318, // 2*pi
-                          child: const LogoAndino(size: 96),
+                          child: const LogoLosAndes(size: 96),
                         ),
                       ],
                     ),

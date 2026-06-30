@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/api_client.dart';
@@ -61,22 +62,24 @@ class CarteraRepository {
   }) async {
     // Antes de leer, vacia la cola offline si hay red (RF-18).
     await sincronizarPendientes();
-    if (await _network.isOnline) {
+    // Intentar siempre remoto; si falla, cae a cache.
+    // No depende de connectivity_plus porque en algunos emuladores
+    // reporta falso negativo aun con red disponible.
+    try {
+      final items =
+          await _remote.obtenerCartera(asesorId: asesorId, fecha: fecha);
+      // Cacheo best-effort: si falla, no descartamos los datos frescos.
       try {
-        final items =
-            await _remote.obtenerCartera(asesorId: asesorId, fecha: fecha);
-        // Cacheo best-effort: si falla, no descartamos los datos frescos.
-        try {
-          await _local.guardarCache(asesorId, items);
-        } catch (_) {}
-        // Marca de "Ultima actualizacion" (HU-05) tambien en foreground.
-        try {
-          await SyncNocturna.guardarUltimaSync();
-        } catch (_) {}
-        return ResultadoCartera(items);
-      } catch (_) {
-        // Falla de red/servidor: cae a cache.
-      }
+        await _local.guardarCache(asesorId, items);
+      } catch (_) {}
+      // Marca de "Ultima actualizacion" (HU-05) tambien en foreground.
+      try {
+        await SyncNocturna.guardarUltimaSync();
+      } catch (_) {}
+      return ResultadoCartera(items);
+    } catch (e) {
+      // Falla de red/servidor: cae a cache.
+      debugPrint('[CarteraRepo] Error al obtener cartera: $e');
     }
     final cache = await _local.leerCache(asesorId);
     return ResultadoCartera(cache, desdeCache: true);

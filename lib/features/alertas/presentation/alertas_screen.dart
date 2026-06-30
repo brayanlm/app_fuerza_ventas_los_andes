@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/gradient_app_bar.dart';
 import '../data/alertas_repository.dart';
 
@@ -36,7 +37,10 @@ class AlertasScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('Error al cargar alertas.')),
         data: (lista) => lista.isEmpty
-            ? const Center(child: Text('No tienes alertas.'))
+            ? const EmptyState(
+                icon: Icons.notifications_off,
+                title: 'Sin alertas',
+                subtitle: 'No tienes notificaciones pendientes.')
             : RefreshIndicator(
                 onRefresh: () async {
                   ref.invalidate(alertasProvider);

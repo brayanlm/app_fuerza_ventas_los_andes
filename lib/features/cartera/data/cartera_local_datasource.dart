@@ -83,7 +83,7 @@ class CarteraLocalDataSource {
     });
   }
 
-  Future<void> seedDemo(String asesorId) => _db.seedDemoSiVacio(asesorId);
+  Future<void> seedDemo(String asesorId) async {}
 
   /// Visitas en cola pendientes de sincronizar (RF-18).
   Future<List<Map<String, Object?>>> visitasPendientes() async {

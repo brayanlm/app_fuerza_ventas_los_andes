@@ -1,20 +1,23 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show kIsWeb, debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
-/// Cliente HTTP del backend FastAPI mobile (puerto 8003).
+/// Cliente HTTP del backend Core Mobile.
 ///
-/// Base URL segun el dispositivo:
-///  - Telefono fisico (misma WiFi): IP LAN de la PC -> http://192.168.1.35:8003
-///  - Emulador Android: http://10.0.2.2:8003
-///  - Escritorio/web local: http://localhost:8003
+/// Base URL por orden de prioridad:
+///  1. --dart-define=API_BASE_URL=https://...  (producción)
+///  2. http://localhost:8010                     (web/escritorio local)
+///  3. http://10.0.2.2:8010                     (emulador Android)
 ///
 /// Mantiene el token JWT en memoria y lo adjunta como Bearer en cada request.
 class ApiClient {
-  /// Con el celular por USB usamos `adb reverse tcp:8003 tcp:8003`, que mapea
-  /// el localhost del telefono al de la PC (evita WiFi/firewall). Si prefieres
-  /// WiFi, cambia a la IP LAN de tu PC, p. ej. 'http://172.16.151.45:8003'.
-  static const String baseUrl = 'http://localhost:8003';
+  static String get baseUrl {
+    const fromEnv = String.fromEnvironment('API_BASE_URL');
+    if (fromEnv.isNotEmpty) return fromEnv;
+    if (kIsWeb) return 'http://localhost:8010';
+    return 'http://10.0.2.2:8010';
+  }
 
   final http.Client _http;
   String? _token;
@@ -33,17 +36,31 @@ class ApiClient {
   Uri _uri(String path) => Uri.parse('$baseUrl$path');
 
   Future<dynamic> get(String path) async {
-    final res = await _http
-        .get(_uri(path), headers: _headers)
-        .timeout(const Duration(seconds: 15));
-    return _procesar(res);
+    debugPrint('[ApiClient] GET $baseUrl$path');
+    try {
+      final res = await _http
+          .get(_uri(path), headers: _headers)
+          .timeout(const Duration(seconds: 15));
+      debugPrint('[ApiClient] Response ${res.statusCode}');
+      return _procesar(res);
+    } catch (e) {
+      debugPrint('[ApiClient] GET error: $e');
+      rethrow;
+    }
   }
 
   Future<dynamic> post(String path, Map<String, dynamic> body) async {
-    final res = await _http
-        .post(_uri(path), headers: _headers, body: jsonEncode(body))
-        .timeout(const Duration(seconds: 15));
-    return _procesar(res);
+    debugPrint('[ApiClient] POST $baseUrl$path');
+    try {
+      final res = await _http
+          .post(_uri(path), headers: _headers, body: jsonEncode(body))
+          .timeout(const Duration(seconds: 15));
+      debugPrint('[ApiClient] Response ${res.statusCode}');
+      return _procesar(res);
+    } catch (e) {
+      debugPrint('[ApiClient] POST error: $e');
+      rethrow;
+    }
   }
 
   dynamic _procesar(http.Response res) {

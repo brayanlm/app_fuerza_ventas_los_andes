@@ -1,41 +1,31 @@
 import 'package:flutter/material.dart';
 
-/// Paleta de marca — Banco Andino.
-/// Tomada del logo (flor multicolor) y del degradado calido del portal.
+/// Paleta de marca — Banco de los Andes.
+/// Colores celeste/light modernos.
 class AppColors {
   AppColors._();
 
-  // Marca principal (rojo Andino)
-  static const Color primary = Color(0xFFD81E2C);
-  static const Color primaryDark = Color(0xFFA8121E);
-  static const Color secondary = Color(0xFFF39200); // naranja
-  static const Color accent = Color(0xFFE6007E); // magenta
+  // Marca principal (celeste / azul claro)
+  static const Color primary = Color(0xFF00CBFF);
+  static const Color primaryDark = Color(0xFF008EFF);
+  static const Color secondary = Color(0xFF4FC3F7);
+  static const Color accent = Color(0xFF00BCD4);
 
-  // Colores del logo (flor) — usados en el isotipo y acentos
-  static const Color logoMagenta = Color(0xFFE6007E);
-  static const Color logoRojo = Color(0xFFE2001A);
-  static const Color logoNaranja = Color(0xFFF39200);
-  static const Color logoAmarillo = Color(0xFFFFD500);
-  static const Color logoVerde = Color(0xFF95C11F);
-  static const Color logoRosa = Color(0xFFEC619F);
-
-  /// Degradado de marca: mezcla de los colores del logo de Banco Andino
-  /// (magenta -> rojo -> naranja). Usado en splash, login, AppBars y menu.
+  /// Degradado de marca: azul profundo -> celeste
   static const List<Color> brandGradient = [
-    Color(0xFFC2185B), // magenta oscuro
-    Color(0xFFE6007E), // magenta (logo)
-    Color(0xFFE2001A), // rojo (logo)
-    Color(0xFFF39200), // naranja (logo)
+    Color(0xFF008EFF),
+    Color(0xFF00CBFF),
+    Color(0xFF4FC3F7),
   ];
 
   // Superficies
-  static const Color background = Color(0xFFF6F4F5);
+  static const Color background = Color(0xFFF0F7FF);
   static const Color surface = Colors.white;
   static const Color visitedTile = Color(0xFFE0E0E0);
 
   // Texto
-  static const Color textPrimary = Color(0xFF2A1A1F);
-  static const Color textSecondary = Color(0xFF7A6B70);
+  static const Color textPrimary = Color(0xFF1A1A2E);
+  static const Color textSecondary = Color(0xFF6B7280);
   static const Color onPrimary = Colors.white;
 
   // Estados / semaforo
@@ -57,4 +47,7 @@ class AppColors {
   static const Color prioridadAlta = recuperacionMora;
   static const Color prioridadMedia = warning;
   static const Color prioridadNormal = success;
+
+  // Estados evaluación
+  static const Color evaluacion = Color(0xFF7B1FA2);
 }

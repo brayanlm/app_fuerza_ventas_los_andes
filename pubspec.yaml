@@ -1,5 +1,5 @@
 name: s11_app_flutter_fventas
-description: "App Fuerza de Ventas — Banco Andino. Oficiales de credito en campo."
+description: "App Fuerza de Ventas — Banco de los Andes. Oficiales de credito en campo."
 publish_to: 'none'
 version: 0.1.0
 
@@ -55,6 +55,7 @@ dependencies:
 
   # --- Sincronizacion nocturna de cartera en background (HU-05 / RF-13) ---
   workmanager: ^0.9.0+3
+  uuid: ^4.5.3
 
   # =====================================================================
   # Dependencias por modulo — se habilitan al implementar cada feature.
@@ -91,3 +92,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/

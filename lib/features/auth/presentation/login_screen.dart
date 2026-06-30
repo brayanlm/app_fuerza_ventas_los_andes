@@ -8,11 +8,11 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../shared/utils/validators.dart';
-import '../../../shared/widgets/logo_andino.dart';
+import '../../../shared/widgets/logo_los_andes.dart';
 import '../data/auth_repository.dart';
 import 'login_viewmodel.dart';
 
-/// Formulario de login del asesor (RF-01) con branding Banco Andino.
+/// Formulario de login del asesor (RF-01) con branding Banco de los Andes.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -126,7 +126,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Column(
                   children: [
                     const SizedBox(height: 12),
-                    const LogoAndino(size: 84),
+                    const LogoLosAndes(size: 84),
                     const SizedBox(height: 12),
                     const Text(
                       AppStrings.entidad,

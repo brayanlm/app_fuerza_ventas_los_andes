@@ -44,7 +44,7 @@ Future<void> _exportarPdf(List<ProductividadRow> filas) async {
       build: (ctx) => pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Text('Banco Andino — Productividad mensual',
+          pw.Text('Banco de los Andes — Productividad mensual',
               style:
                   pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 4),

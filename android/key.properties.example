@@ -1,0 +1,4 @@
+storeFile=C:/Users/tu-usuario/keystores/fuerza-ventas-keystore.jks
+storePassword=tu-store-password
+keyAlias=upload
+keyPassword=tu-key-password

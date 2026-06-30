@@ -31,6 +31,32 @@ class SolicitudRepository {
   Future<void> agregarNota(String solicitudId, String contenido) async {
     await _api.post('/solicitudes/$solicitudId/notas', {'contenido': contenido});
   }
+
+  /// Estado de los gates del flujo de crédito.
+  Future<Map<String, dynamic>> obtenerEstadoFlujo(String solicitudId) async {
+    return (await _api.get('/solicitudes/$solicitudId/estado-flujo'))
+        as Map<String, dynamic>;
+  }
+
+  /// Resultado de pre-evaluación.
+  Future<Map<String, dynamic>?> obtenerEvaluacion(String solicitudId) async {
+    try {
+      return (await _api.get('/solicitudes/$solicitudId/evaluacion'))
+          as Map<String, dynamic>;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Resultado de consulta de buró.
+  Future<Map<String, dynamic>?> obtenerBuro(String solicitudId) async {
+    try {
+      return (await _api.get('/solicitudes/$solicitudId/buro'))
+          as Map<String, dynamic>;
+    } catch (_) {
+      return null;
+    }
+  }
 }
 
 final solicitudRepositoryProvider = Provider<SolicitudRepository>((ref) {
